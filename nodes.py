@@ -1,5 +1,6 @@
 import os
 import random
+import re
 import socket
 import string
 import time
@@ -999,8 +1000,13 @@ class OSSFileUploader:
                     pass
 
 
-class GetHostname:
-    """ComfyUI node that outputs the machine hostname, optionally wrapped in a pattern."""
+class GetEnvVar:
+    """ComfyUI node that substitutes {VAR} placeholders in a pattern with environment variables.
+
+    {HOSTNAME} resolves to the machine hostname via socket.gethostname(); every
+    other {VAR} resolves to os.environ.get(VAR, ""). Unmatched or malformed
+    braces are left as-is.
+    """
 
     def __init__(self):
         pass
@@ -1014,20 +1020,24 @@ class GetHostname:
                     {
                         "default": "{HOSTNAME}",
                         "multiline": False,
-                        "placeholder": "变量表达式，{HOSTNAME} 会被替换为主机名",
+                        "placeholder": "变量表达式，{HOSTNAME} 替换为主机名，{XXX} 替换为环境变量 XXX 的值",
                     },
                 ),
             },
         }
 
     RETURN_TYPES = ("STRING",)
-    RETURN_NAMES = ("hostname",)
-    FUNCTION = "get_hostname"
+    RETURN_NAMES = ("text",)
+    FUNCTION = "get_env_var"
     CATEGORY = "OSS Upload"
 
-    def get_hostname(self, pattern="{HOSTNAME}"):
-        hostname = socket.gethostname()
-        return (pattern.replace("{HOSTNAME}", hostname),)
+    def get_env_var(self, pattern="{HOSTNAME}"):
+        def resolve(name):
+            if name == "HOSTNAME":
+                return socket.gethostname()
+            return os.environ.get(name, "")
+
+        return (re.sub(r"\{([^}]*)\}", lambda m: resolve(m.group(1)), pattern),)
 
 
 NODE_CLASS_MAPPINGS = {
@@ -1035,7 +1045,7 @@ NODE_CLASS_MAPPINGS = {
     "OSSVideoUploader": OSSVideoUploader,
     "OSSAudioUploader": OSSAudioUploader,
     "OSSFileUploader": OSSFileUploader,
-    "GetHostname": GetHostname,
+    "GetEnvVar": GetEnvVar,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
@@ -1043,5 +1053,5 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "OSSVideoUploader": "OSS Video Uploader",
     "OSSAudioUploader": "OSS Audio Uploader",
     "OSSFileUploader": "OSS File Uploader",
-    "GetHostname": "Get Hostname",
+    "GetEnvVar": "Get Env Var",
 }
