@@ -8,6 +8,7 @@ A ComfyUI plugin for uploading generated images and videos to Alibaba Cloud OSS 
 - **Video Upload Node**: Upload videos (compatible with VideoHelperSuite) to OSS
 - **Audio Upload Node**: Upload audio files to OSS
 - **File Upload Node**: Upload arbitrary local files to OSS
+- **Hostname Node**: Outputs the machine's hostname, with optional `{HOSTNAME}` pattern formatting (e.g. `"{HOSTNAME}-abc"` → `myhost-abc`)
 - **Dual Watermarking (Invisible + Visible)**:
   - **Invisible Watermark (GB 45438-2025)**: Enabled by default for images (PNG/JPEG/WebP), videos (MP4/MOV/MKV/WebM/AVI/GIF), and audio (WAV/MP3/FLAC/M4A/OGG/OPUS/AAC) with default platform producer `CAICAI-菜菜AI`, lossless metadata writing, and extensible blind-watermark hooks
   - **Visible Watermark**: Disabled by default; supports watermark image URL (with caching) or local path, 9-grid position, flexible sizing, margin, and opacity for both images and videos
