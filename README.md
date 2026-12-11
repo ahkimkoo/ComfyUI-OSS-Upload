@@ -71,6 +71,16 @@ A ComfyUI plugin for uploading generated images and videos to Alibaba Cloud OSS 
 **Output:**
 - `url`: Complete URL of the uploaded file on OSS
 
+### Hostname Node (Get Hostname)
+
+A small utility node that outputs the machine's hostname, with optional formatting via a pattern.
+
+**Inputs:**
+- `pattern`: String variable expression; `{HOSTNAME}` is replaced with the machine's hostname. Default `"{HOSTNAME}"` (hostname only). Example: `"{HOSTNAME}-abc"` produces `myhost-abc`.
+
+**Output:**
+- `hostname`: The formatted hostname string (STRING).
+
 ## Random Filename Format
 
 When random filename is enabled, files are named with the format:

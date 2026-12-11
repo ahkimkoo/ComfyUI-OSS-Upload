@@ -1,5 +1,6 @@
 import os
 import random
+import socket
 import string
 import time
 import uuid
@@ -998,11 +999,43 @@ class OSSFileUploader:
                     pass
 
 
+class GetHostname:
+    """ComfyUI node that outputs the machine hostname, optionally wrapped in a pattern."""
+
+    def __init__(self):
+        pass
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "pattern": (
+                    "STRING",
+                    {
+                        "default": "{HOSTNAME}",
+                        "multiline": False,
+                        "placeholder": "变量表达式，{HOSTNAME} 会被替换为主机名",
+                    },
+                ),
+            },
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("hostname",)
+    FUNCTION = "get_hostname"
+    CATEGORY = "OSS Upload"
+
+    def get_hostname(self, pattern="{HOSTNAME}"):
+        hostname = socket.gethostname()
+        return (pattern.replace("{HOSTNAME}", hostname),)
+
+
 NODE_CLASS_MAPPINGS = {
     "OSSImageUploader": OSSImageUploader,
     "OSSVideoUploader": OSSVideoUploader,
     "OSSAudioUploader": OSSAudioUploader,
     "OSSFileUploader": OSSFileUploader,
+    "GetHostname": GetHostname,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
@@ -1010,4 +1043,5 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "OSSVideoUploader": "OSS Video Uploader",
     "OSSAudioUploader": "OSS Audio Uploader",
     "OSSFileUploader": "OSS File Uploader",
+    "GetHostname": "Get Hostname",
 }
